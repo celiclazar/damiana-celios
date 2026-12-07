@@ -1,7 +1,7 @@
 @php
     $slides = [];
 
-    // Resolve selected image(s) from Curator (background_image_id or images)
+    // 1. Resolve selected image(s) from Curator (background_image_id or images)
     $rawIds = $data['background_image_id'] ?? $data['images'] ?? [];
     if (!empty($rawIds)) {
         $ids = (array) $rawIds;
@@ -15,6 +15,11 @@
                 $slides[] = $m->url ?? $m->signedUrl;
             }
         }
+    }
+
+    // 2. If no Curator IDs were resolved yet, use explicit slide paths from DB if present
+    if (empty($slides) && !empty($data['slides']) && is_array($data['slides'])) {
+        $slides = array_values($data['slides']);
     }
 @endphp
 
