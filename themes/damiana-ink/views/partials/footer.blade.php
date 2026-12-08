@@ -31,8 +31,17 @@
             </a>
         </div>
 
-        <div class="text-[10px] text-gray-300 uppercase tracking-widest">
-            &copy; {{ date('Y') }} All rights reserved by Damiana InkArt
+        <div class="text-[10px] text-gray-300 uppercase tracking-widest space-y-2">
+            <div>&copy; {{ date('Y') }} All rights reserved by Damiana InkArt</div>
+            <div>
+                Powered by
+                <a href="https://celioscms.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hover:text-white transition-colors">
+                    Celios
+                </a>
+            </div>
         </div>
     </div>
 </footer>
