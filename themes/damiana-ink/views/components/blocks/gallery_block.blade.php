@@ -8,6 +8,7 @@
     // Fetch images from Curator if media IDs are provided
     $allImages = [];
     $rawImages = $data['images'] ?? [];
+    $discoveredCategories = [];
 
     if (!empty($rawImages)) {
         $mediaClass = config('curator.model', \App\Models\Media::class);
@@ -17,48 +18,63 @@
         foreach ((array)$rawImages as $imgId) {
             $m = $mediaRecords->firstWhere('id', $imgId);
             if ($m) {
+                $rawCaption = trim((string) ($m->caption ?? ''));
+                $typeKey = $rawCaption !== '' ? mb_strtolower($rawCaption) : '';
+
+                if ($typeKey !== '' && !isset($discoveredCategories[$typeKey])) {
+                    $label = $rawCaption === mb_strtolower($rawCaption)
+                        ? \Illuminate\Support\Str::ucfirst($rawCaption)
+                        : $rawCaption;
+
+                    $discoveredCategories[$typeKey] = [
+                        'key' => $typeKey,
+                        'label' => $label,
+                    ];
+                }
+
                 $allImages[] = [
                     'id' => $m->id,
                     'url' => $m->url,
-                    'title' => $m->title ?: 'Tattoo Artwork',
-                    'alt' => $m->alt ?: 'Tattoo artwork by Damiana',
+                    'title' => $m->title ?: '',
+                    'alt' => $m->alt ?: ($m->title ?: ''),
                     'description' => $m->description ?: $m->alt ?: '',
-                    'type' => $m->caption ?: 'tattoo',
+                    'type' => $typeKey,
                 ];
             }
         }
     }
 
-    $tattoosOnly = array_values(array_filter($allImages, fn($i) => ($i['type'] ?? 'tattoo') === 'tattoo'));
-    $sketchesOnly = array_values(array_filter($allImages, fn($i) => ($i['type'] ?? '') === 'sketch'));
+    $categories = array_values($discoveredCategories);
+    $initialFilter = $categories[0]['key'] ?? '';
+    $previewImages = array_slice($allImages, 0, 6);
 @endphp
 
 <div x-data="{
+    isHomePage: {{ json_encode($isHomePage) }},
     modalOpen: false,
-    currentFilter: 'tattoo',
+    currentFilter: {{ json_encode($initialFilter) }},
     currentIndex: 0,
-    allImages: {{ json_encode($allImages) }},
+    allImages: {{ json_encode($isHomePage ? $previewImages : $allImages) }},
     get currentList() {
-        if (this.currentFilter === 'tattoo') {
-            return this.allImages.filter(img => (img.type || 'tattoo') === 'tattoo');
+        if (this.isHomePage || !this.currentFilter) {
+            return this.allImages;
         }
-        if (this.currentFilter === 'sketch') {
-            return this.allImages.filter(img => img.type === 'sketch');
-        }
-        return this.allImages;
+        return this.allImages.filter(img => img.type === this.currentFilter);
     },
     get activeImage() {
         return this.currentList[this.currentIndex] || this.currentList[0] || null;
     },
     openModal(index, filter = null) {
-        if (filter) this.currentFilter = filter;
+        if (filter !== null) this.currentFilter = filter;
         this.currentIndex = index;
         this.modalOpen = true;
     },
     next() {
+        if (!this.currentList.length) return;
         this.currentIndex = (this.currentIndex + 1) % this.currentList.length;
     },
     prev() {
+        if (!this.currentList.length) return;
         this.currentIndex = (this.currentIndex - 1 + this.currentList.length) % this.currentList.length;
     }
 }" @keydown.right.window="if (modalOpen) next()" @keydown.left.window="if (modalOpen) prev()">
@@ -69,11 +85,11 @@
         <div class="container mx-auto px-4" style="max-width: 1200px;">
             <h2 class="font-heading text-4xl mb-6 text-center">Gallery</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-                @foreach(array_slice($tattoosOnly, 0, 6) as $index => $image)
+                @foreach($previewImages as $index => $image)
                     <div class="overflow-hidden rounded-2xl cursor-pointer"
-                         @click="openModal({{ $index }}, 'tattoo')">
+                         @click="openModal({{ $index }})">
                         <img src="{{ $image['url'] }}" 
-                             alt="{{ $image['alt'] ?? 'Gallery preview' }}" 
+                             alt="{{ $image['alt'] }}" 
                              loading="lazy"
                              class="w-full h-auto transform transition duration-500 hover:scale-110 rounded-2xl grayscale">
                     </div>
@@ -90,21 +106,19 @@
         <div class="container mx-auto px-4">
             <h2 class="text-4xl font-heading text-center mb-12">Gallery</h2>
             
-            <!-- Category Filter Tabs -->
-            <div class="flex justify-center mb-8">
-                <button @click="currentFilter = 'tattoo'; currentIndex = 0" 
-                        type="button"
-                        class="bg-transparent font-body border-none text-white mr-2 p-2 hover:underline cursor-pointer"
-                        :class="{ 'underline font-bold': currentFilter === 'tattoo' }">
-                    Tattoos
-                </button>
-                <button @click="currentFilter = 'sketch'; currentIndex = 0" 
-                        type="button"
-                        class="bg-transparent font-body border-none text-white p-2 hover:underline cursor-pointer"
-                        :class="{ 'underline font-bold': currentFilter === 'sketch' }">
-                    Available sketches
-                </button>
-            </div>
+            <!-- Category Filter Tabs (generated purely from Media caption) -->
+            @if(!empty($categories))
+                <div class="flex flex-wrap justify-center gap-2 mb-8">
+                    @foreach($categories as $category)
+                        <button @click="currentFilter = {{ json_encode($category['key']) }}; currentIndex = 0" 
+                                type="button"
+                                class="bg-transparent font-body border-none text-white p-2 hover:underline cursor-pointer"
+                                :class="{ 'underline font-bold': currentFilter === {{ json_encode($category['key']) }} }">
+                            {{ $category['label'] }}
+                        </button>
+                    @endforeach
+                </div>
+            @endif
 
             <!-- Image Grid -->
             <div class="sm:w-2/3 mx-auto">

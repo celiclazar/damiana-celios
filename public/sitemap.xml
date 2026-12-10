@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://damiana-celios.host</loc>
+    <lastmod>2026-12-10T19:21:38+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/en</loc>
+    <lastmod>2026-12-10T19:21:38+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/it</loc>
+    <lastmod>2026-12-10T19:21:38+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/sr/blog</loc>
+    <lastmod>2026-12-10T19:21:38+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/blog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/blog"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/en/blog</loc>
+    <lastmod>2026-12-10T19:21:38+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/blog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/blog"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/it/blog</loc>
+    <lastmod>2026-12-10T19:21:38+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/blog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/blog"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/sr/politika-kolacica</loc>
+    <lastmod>2026-10-20T17:22:03+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/politika-kolacica"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/informativa-sui-cookie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/politika-kolacica"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/en/cookie-policy</loc>
+    <lastmod>2026-10-20T17:22:03+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/politika-kolacica"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/informativa-sui-cookie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/politika-kolacica"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/it/informativa-sui-cookie</loc>
+    <lastmod>2026-10-20T17:22:03+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/politika-kolacica"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/informativa-sui-cookie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/politika-kolacica"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/en/home</loc>
+    <lastmod>2026-11-01T16:43:03+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/home"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/home"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/it/home</loc>
+    <lastmod>2026-11-01T16:43:03+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/home"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/home"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/sr/politika-privatnosti</loc>
+    <lastmod>2026-10-20T17:22:03+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/politika-privatnosti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/informativa-sulla-privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/politika-privatnosti"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/en/privacy-policy</loc>
+    <lastmod>2026-10-20T17:22:03+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/politika-privatnosti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/informativa-sulla-privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/politika-privatnosti"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/it/informativa-sulla-privacy</loc>
+    <lastmod>2026-10-20T17:22:03+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/politika-privatnosti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/informativa-sulla-privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/politika-privatnosti"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/sr/galerija</loc>
+    <lastmod>2026-12-10T19:21:38+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/galerija"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/galleria"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/galerija"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/en/gallery</loc>
+    <lastmod>2026-12-10T19:21:38+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/galerija"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/galleria"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/galerija"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/it/galleria</loc>
+    <lastmod>2026-12-10T19:21:38+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/galerija"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/gallery"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/galleria"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/galerija"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/sr/faq</loc>
+    <lastmod>2026-10-20T17:26:55+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/faq"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/en/faq</loc>
+    <lastmod>2026-10-20T17:26:55+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/faq"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/it/faq</loc>
+    <lastmod>2026-10-20T17:26:55+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/faq"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/sr/uslovi-koriscenja</loc>
+    <lastmod>2026-10-20T17:26:55+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/uslovi-koriscenja"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/terms-and-conditions"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/termini-e-condizioni"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/uslovi-koriscenja"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/en/terms-and-conditions</loc>
+    <lastmod>2026-10-20T17:26:55+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/uslovi-koriscenja"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/terms-and-conditions"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/termini-e-condizioni"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/uslovi-koriscenja"/>
+  </url>
+  <url>
+    <loc>https://damiana-celios.host/it/termini-e-condizioni</loc>
+    <lastmod>2026-10-20T17:26:55+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://damiana-celios.host/sr/uslovi-koriscenja"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damiana-celios.host/en/terms-and-conditions"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://damiana-celios.host/it/termini-e-condizioni"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://damiana-celios.host/sr/uslovi-koriscenja"/>
+  </url>
+</urlset>
