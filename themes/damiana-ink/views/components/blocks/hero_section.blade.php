@@ -1,4 +1,23 @@
 @php
+    $locale = app()->getLocale();
+    $fallbackLocale = default_locale();
+
+    $get = function (string $field) use ($data, $locale, $fallbackLocale): string {
+        if (! isset($data[$field])) {
+            return '';
+        }
+        $value = $data[$field];
+        if (is_array($value)) {
+            $resolved = $value[$locale]
+                ?? $value[$fallbackLocale]
+                ?? $value['en']
+                ?? $value['sr']
+                ?? '';
+            return is_string($resolved) ? trim($resolved) : '';
+        }
+        return is_string($value) ? trim($value) : '';
+    };
+
     $slides = [];
 
     // 1. Resolve selected image(s) from Curator (background_image_id or images)
@@ -21,6 +40,10 @@
     if (empty($slides) && !empty($data['slides']) && is_array($data['slides'])) {
         $slides = array_values($data['slides']);
     }
+
+    $buttonText = html_entity_decode($get('button_text'), ENT_QUOTES, 'UTF-8');
+    $buttonUrl = $get('button_url');
+    $badgeText = $get('badge_text');
 @endphp
 
 <!-- Image Header Section -->
@@ -52,7 +75,7 @@
             <img
                 :src="image"
                 class="hero-img w-full h-full block"
-                alt="Header"
+                alt="{{ $get('heading') ?: 'Header' }}"
             >
         </div>
     </template>
@@ -61,16 +84,22 @@
 </section>
 
 <!-- Main Header Section (Overlapping Move Up) -->
+@if($buttonText !== '' || $badgeText !== '')
 <div class="move-up">
     <div class="h-full flex flex-col justify-end items-center">
         <div class="font-heading text-center lg:mb-20">
-            <div class="py-8">
-                <a href="#booking" class="inline-block px-2 sm:px-6 py-1 border border-gray-100 text-gray-100 font-button uppercase tracking-wide hover:bg-gray-100 hover:text-black transition-colors duration-300">Book Now &raquo;</a>
-            </div>
-            <div class="pt-4 pb-">
-                <img src="/icons/location.png" class="m-auto h-4" alt="Location Pin Icon">
-                <p class="text-sm text-gray-400 mt-2">Novi Sad, Serbia</p>
-            </div>
+            @if($buttonText !== '')
+                <div class="py-8">
+                    <a href="{{ $buttonUrl !== '' ? $buttonUrl : '#booking' }}" class="inline-block px-2 sm:px-6 py-1 border border-gray-100 text-gray-100 font-button uppercase tracking-wide hover:bg-gray-100 hover:text-black transition-colors duration-300">{{ $buttonText }}</a>
+                </div>
+            @endif
+            @if($badgeText !== '')
+                <div class="pt-4">
+                    <img src="/icons/location.png" class="m-auto h-4" alt="Location Pin Icon">
+                    <p class="text-sm text-gray-400 mt-2">{{ $badgeText }}</p>
+                </div>
+            @endif
         </div>
     </div>
 </div>
+@endif

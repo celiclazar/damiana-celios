@@ -1,14 +1,35 @@
+@php
+    $locale = app()->getLocale();
+    $brand = current_brand();
+    $siteName = $brand?->name ?: setting('site_name', config('app.name'));
+    $pageTitle = trim((string) $page->getTranslation('title', $locale, true));
+    $fullTitle = ($pageTitle !== '' && ! str_contains(str_replace(' ', '', strtolower($pageTitle)), str_replace(' ', '', strtolower($siteName))))
+        ? "{$pageTitle} | {$siteName}"
+        : ($pageTitle ?: $siteName);
+    $metaDescription = trim((string) (
+        (method_exists($page, 'getTranslation') && in_array('meta_description', $page->getTranslatableAttributes(), true)
+            ? $page->getTranslation('meta_description', $locale, true)
+            : ($page->meta_description ?? ''))
+        ?: ($brand?->description ?? '')
+        ?: setting('site_description', '')
+    ));
+    $faviconUrl = ($brand && $brand->hasCustomFavicon())
+        ? $brand->favicon_url
+        : (file_exists(public_path('logo.png')) ? '/logo.png' : '/favicon.ico');
+@endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth dark">
+<html lang="{{ str_replace('_', '-', $locale) }}" class="scroll-smooth dark">
 <head>
     <meta charset="utf-8">
-    <link rel="icon" type="image/png" sizes="48x48" href="/logo.png">
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/logo.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ $faviconUrl }}">
+    <link rel="shortcut icon" href="{{ $faviconUrl }}">
+    <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{{ $page->getTranslation('title', app()->getLocale()) }} | DamianaInkArt</title>
-    <meta name="description" content="DamianaInkArt Studio. Explore custom tattoo designs, artistic portfolios, and professional ink services by Damiana.">
+    <title>{{ $fullTitle }}</title>
+    @if($metaDescription !== '')
+        <meta name="description" content="{{ $metaDescription }}">
+    @endif
 
     {{-- Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">

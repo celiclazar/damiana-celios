@@ -1,9 +1,60 @@
 @php
-    $isHomePage = (isset($page) && $page->type === \Celios\Core\Enums\PageType::HOME->value) 
-        || request()->is('/') 
-        || request()->is('sr') 
-        || request()->is('en')
+    $locale = app()->getLocale();
+    $fallbackLocale = default_locale();
+
+    $pageType = isset($page)
+        ? (is_object($page->type) ? $page->type->value : (string) $page->type)
+        : '';
+
+    $isHomePage = $pageType === \Celios\Core\Enums\PageType::HOME->value
+        || request()->is('/')
+        || request()->is($locale)
         || !empty($data['is_preview']);
+
+    // Resolve heading from block data or page title
+    $rawTitle = $data['title'] ?? null;
+    $blockHeading = is_array($rawTitle)
+        ? ($rawTitle[$locale] ?? $rawTitle[$fallbackLocale] ?? $rawTitle['en'] ?? $rawTitle['sr'] ?? '')
+        : (is_string($rawTitle) ? $rawTitle : '');
+    $blockHeading = trim((string) $blockHeading);
+
+    // Resolve Gallery page URL dynamically for homepage "View More" link
+    $galleryPageUrl = null;
+    if ($isHomePage) {
+        $galleryPage = \Celios\Core\Models\Page::where('is_visible', true)
+            ->where('type', '!=', \Celios\Core\Enums\PageType::HOME->value)
+            ->get()
+            ->first(function ($p) {
+                foreach ((array) ($p->content ?? []) as $b) {
+                    if (($b['type'] ?? '') === 'gallery_block') {
+                        return true;
+                    }
+                }
+                return false;
+            });
+
+        if ($galleryPage) {
+            $gallerySlug = $galleryPage->getTranslation('slug', $locale, false)
+                ?: $galleryPage->getTranslation('slug', $fallbackLocale, false)
+                ?: $galleryPage->getTranslation('slug', 'en', false);
+            if ($gallerySlug) {
+                $galleryPageUrl = '/' . $locale . '/' . ltrim($gallerySlug, '/');
+            }
+            if ($blockHeading === '') {
+                $blockHeading = trim((string) $galleryPage->getTranslation('title', $locale, true));
+            }
+        }
+    } elseif ($blockHeading === '' && isset($page)) {
+        $blockHeading = trim((string) $page->getTranslation('title', $locale, true));
+    }
+
+    $columns = (string) ($data['columns'] ?? '3');
+    $gridClass = match ($columns) {
+        '2' => 'grid-cols-2',
+        '4' => 'grid-cols-2 md:grid-cols-4',
+        default => 'grid-cols-2 md:grid-cols-3',
+    };
+    $enableLightbox = (bool) ($data['enable_lightbox'] ?? true);
 
     // Fetch images from Curator if media IDs are provided
     $allImages = [];
@@ -47,10 +98,12 @@
     $categories = array_values($discoveredCategories);
     $initialFilter = $categories[0]['key'] ?? '';
     $previewImages = array_slice($allImages, 0, 6);
+    $viewMoreLabel = $locale === 'sr' ? 'Pogledaj više »' : 'View More »';
 @endphp
 
 <div x-data="{
     isHomePage: {{ json_encode($isHomePage) }},
+    enableLightbox: {{ json_encode($enableLightbox) }},
     modalOpen: false,
     currentFilter: {{ json_encode($initialFilter) }},
     currentIndex: 0,
@@ -65,6 +118,7 @@
         return this.currentList[this.currentIndex] || this.currentList[0] || null;
     },
     openModal(index, filter = null) {
+        if (!this.enableLightbox) return;
         if (filter !== null) this.currentFilter = filter;
         this.currentIndex = index;
         this.modalOpen = true;
@@ -83,10 +137,12 @@
     <!-- HOMEPAGE GALLERY PREVIEW -->
     <div class="bg-black text-white py-12">
         <div class="container mx-auto px-4" style="max-width: 1200px;">
-            <h2 class="font-heading text-4xl mb-6 text-center">Gallery</h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+            @if($blockHeading !== '')
+                <h2 class="font-heading text-4xl mb-6 text-center">{{ $blockHeading }}</h2>
+            @endif
+            <div class="grid {{ $gridClass }} gap-4 mb-6">
                 @foreach($previewImages as $index => $image)
-                    <div class="overflow-hidden rounded-2xl cursor-pointer"
+                    <div class="overflow-hidden rounded-2xl {{ $enableLightbox ? 'cursor-pointer' : '' }}"
                          @click="openModal({{ $index }})">
                         <img src="{{ $image['url'] }}" 
                              alt="{{ $image['alt'] }}" 
@@ -95,16 +151,20 @@
                     </div>
                 @endforeach
             </div>
-            <div class="text-center pt-4">
-                <a href="/gallery" class="inline-block right-0 px-6 py-1 border border-gray-100 text-gray-100 font-button uppercase tracking-wide hover:bg-gray-100 hover:text-black transition-colors duration-300">View More &raquo;</a>
-            </div>
+            @if($galleryPageUrl)
+                <div class="text-center pt-4">
+                    <a href="{{ $galleryPageUrl }}" class="inline-block right-0 px-6 py-1 border border-gray-100 text-gray-100 font-button uppercase tracking-wide hover:bg-gray-100 hover:text-black transition-colors duration-300">{{ $viewMoreLabel }}</a>
+                </div>
+            @endif
         </div>
     </div>
 @else
     <!-- GALLERY FULL PAGE -->
     <section class="bg-black text-white py-24 mt-6">
         <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-heading text-center mb-12">Gallery</h2>
+            @if($blockHeading !== '')
+                <h1 class="text-4xl font-heading text-center mb-12">{{ $blockHeading }}</h1>
+            @endif
             
             <!-- Category Filter Tabs (generated purely from Media caption) -->
             @if(!empty($categories))
@@ -122,7 +182,7 @@
 
             <!-- Image Grid -->
             <div class="sm:w-2/3 mx-auto">
-                <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <div class="grid {{ $gridClass }} gap-3">
                     <template x-for="(image, index) in currentList" :key="image.id || index">
                         <div class="overflow-hidden rounded-xl">
                             <img
@@ -130,7 +190,7 @@
                                 :alt="image.alt"
                                 :title="image.title"
                                 loading="lazy"
-                                class="w-full h-48 md:h-64 object-cover mx-auto rounded-xl cursor-pointer hover:scale-105 transition-transform duration-500"
+                                class="w-full h-48 md:h-64 object-cover mx-auto rounded-xl {{ $enableLightbox ? 'cursor-pointer hover:scale-105 transition-transform duration-500' : '' }}"
                                 @click="openModal(index)"
                             >
                             <span class="sr-only" x-text="image.description"></span>
@@ -142,7 +202,8 @@
     </section>
 @endif
 
-    <!-- CUSTOM STUDIO IMAGE MODAL (Exact match with ImageModal.vue) -->
+    @if($enableLightbox)
+    <!-- CUSTOM STUDIO IMAGE MODAL -->
     <div x-show="modalOpen"
          x-transition:enter="transition ease-out duration-300"
          x-transition:enter-start="opacity-0"
@@ -218,5 +279,6 @@
             </button>
         </div>
     </div>
+    @endif
 
 </div>

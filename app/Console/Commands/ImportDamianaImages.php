@@ -189,7 +189,8 @@ class ImportDamianaImages extends Command
                     unset($block['data']['slides']);
                 }
                 if ($block['type'] === 'author_bio') {
-                    $block['data']['avatar_url'] = '/storage/background/aboutCircle_oWy7g.webp';
+                    $block['data']['photo_url'] = rtrim(config('app.url', 'https://damiana-celios.host'), '/') . '/storage/background/aboutCircle_oWy7g.webp';
+                    unset($block['data']['avatar_url']);
                 }
                 if ($block['type'] === 'gallery_block') {
                     // Preview top 6 tattoos

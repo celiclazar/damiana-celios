@@ -3,11 +3,11 @@
 return [
 
     'available' => [
-        'sr' => 'Srpski',
         'en' => 'English',
+        'sr' => 'Srpski',
         'it' => 'Italiano',
     ],
 
-    'default' => 'sr',
+    'default' => 'en',
 
 ];
